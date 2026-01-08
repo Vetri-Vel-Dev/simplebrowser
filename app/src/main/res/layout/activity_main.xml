@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <!-- ====================== TOP URL BAR ====================== -->
+<!--    <LinearLayout-->
+<!--        android:id="@+id/topBar"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="64dp"-->
+<!--        android:orientation="horizontal"-->
+<!--        android:padding="8dp"-->
+<!--        android:gravity="center_vertical"-->
+<!--        android:background="@color/surface_dark"-->
+<!--        android:elevation="6dp">-->
+
+<!--        <EditText-->
+<!--            android:id="@+id/urlBar"-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_weight="1"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:paddingHorizontal="12dp"-->
+<!--            android:hint="Search or enter URL"-->
+<!--            android:singleLine="true"-->
+<!--            android:imeOptions="actionGo"-->
+<!--            android:background="#1F1F1F"-->
+<!--            android:textColor="#E3E3E3"-->
+<!--            android:textColorHint="#777777"-->
+<!--            android:inputType="textUri"-->
+<!--            android:minHeight="48dp"-->
+<!--            android:padding="12dp"-->
+<!--            android:paddingStart="16dp"-->
+<!--            android:paddingEnd="16dp"/>-->
+
+<!--        <Button-->
+<!--            android:id="@+id/btnGo"-->
+<!--            android:layout_width="60dp"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:background="@android:color/transparent"-->
+<!--            android:text="Go"-->
+<!--            android:textColor="#00B2FF"-->
+<!--            android:minWidth="48dp"-->
+<!--            android:minHeight="48dp"-->
+<!--            tools:ignore="TouchTargetSizeCheck"/>-->
+
+<!--        <Button-->
+<!--            android:id="@+id/btnMenu"-->
+<!--            android:layout_width="48dp"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:minWidth="48dp"-->
+<!--            android:minHeight="48dp"-->
+<!--            android:gravity="center"-->
+<!--            android:text="⋮"-->
+<!--            android:textSize="22sp"-->
+<!--            android:textColor="#FFFFFF"-->
+<!--            tools:ignore="TouchTargetSizeCheck"-->
+<!--            />-->
+
+<!--    </LinearLayout>-->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:background="@color/surface_dark"
+        android:elevation="6dp">
+
+        <!-- URL BAR -->
+        <EditText
+            android:id="@+id/urlBar"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="48dp"
+            android:background="#1F1F1F"
+            android:hint="Search or enter URL"
+            android:singleLine="true"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textColor="#E3E3E3"
+            android:textColorHint="#777"
+            android:imeOptions="actionGo"
+            android:inputType="textUri" />
+
+        <!-- GO BUTTON (Text only) -->
+        <Button
+            android:id="@+id/btnGo"
+            android:layout_width="52dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/btn_black"
+            android:foreground="@null"
+            android:text="G"
+            android:textColor="#00B2FF"
+            android:textSize="22sp"
+            android:gravity="center" />
+
+
+        <Button
+            android:id="@+id/btnMenu"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/btn_black"
+            android:foreground="@null"
+            android:text="⋮"
+            android:textColor="#00B2FF"
+            android:textSize="22sp"
+            android:gravity="center"/>
+
+
+
+
+    </LinearLayout>
+
+
+
+    <!-- ====================== WEBVIEW ====================== -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="60dp"
+        android:layout_marginBottom="0dp"
+        android:background="@color/bg_dark"/>
+
+    <!-- ====================== BOTTOM SHEET ====================== -->
+    <LinearLayout
+        android:id="@+id/bottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/surface_dark"
+        android:elevation="20dp"
+        android:padding="12dp"
+        android:focusableInTouchMode="true"
+        android:nestedScrollingEnabled="true"
+        app:layout_behavior="@string/bottom_sheet_behavior"
+        app:behavior_peekHeight="0dp"
+        app:behavior_hideable="true"
+        app:behavior_fitToContents="true"
+        app:behavior_skipCollapsed="false">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center"
+            android:background="@color/surface_light"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- TITLE ROW -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvSheetTitle"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Set Coordinates"
+                android:textColor="@color/accent_blue"
+                android:textSize="16sp"/>
+
+            <Button
+                android:id="@+id/btnCloseSheet"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@color/surface_light"
+                android:text="Close"
+                android:textColor="@color/danger_red"
+                tools:ignore="TouchTargetSizeCheck"/>
+        </LinearLayout>
+
+        <!-- INPUT FIELDS -->
+        <EditText
+            android:id="@+id/etLatitude"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Latitude"
+            android:background="@color/surface_light"
+            android:padding="10dp"
+            android:layout_marginTop="8dp"/>
+
+        <EditText
+            android:id="@+id/etLongitude"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Longitude"
+            android:background="@color/surface_light"
+            android:padding="10dp"
+            android:layout_marginTop="8dp"/>
+
+        <EditText
+            android:id="@+id/etAccuracy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Accuracy (meters)"
+            android:background="@color/surface_light"
+            android:padding="10dp"
+            android:layout_marginTop="8dp"/>
+
+        <EditText
+            android:id="@+id/etTimeZone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Timezone (Asia/Kolkata)"
+            android:background="@color/surface_light"
+            android:padding="10dp"
+            android:layout_marginTop="8dp"/>
+
+        <EditText
+            android:id="@+id/etLocale"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Locale (en-IN)"
+            android:background="@color/surface_light"
+            android:padding="10dp"
+            android:layout_marginTop="8dp"/>
+
+        <!-- APPLY + RESET BUTTONS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp">
+
+            <Button
+                android:id="@+id/btnApply"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:background="@color/surface_light"
+                android:text="Apply"
+                android:textColor="#00B2FF"
+                tools:ignore="TouchTargetSizeCheck"/>
+
+            <Button
+                android:id="@+id/btnReset"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@color/surface_light"
+                android:text="Reset"
+                android:textColor="@color/danger_red"
+                tools:ignore="TouchTargetSizeCheck"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

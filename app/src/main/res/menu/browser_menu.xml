@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/menu_coordinates"
+        android:title="📍 Set Coordinates" />
+
+    <item
+        android:id="@+id/menu_desktop"
+        android:title="🖥 Desktop Mode" />
+
+    <item
+        android:id="@+id/menu_refresh"
+        android:title="🔄 Refresh" />
+
+</menu>

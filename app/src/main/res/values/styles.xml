@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.SimpleBrowser" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- Pure black everywhere -->
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="colorSurface">@android:color/black</item>
+        <item name="colorPrimary">@android:color/black</item>
+        <item name="colorPrimaryDark">@android:color/black</item>
+
+        <!-- Force white text globally -->
+        <item name="android:textColor">@android:color/white</item>
+
+        <!-- Remove pink/purple ripple -->
+        <item name="colorControlHighlight">@android:color/transparent</item>
+        <item name="android:colorControlHighlight">@android:color/transparent</item>
+
+        <!-- Disable Material elevation overlays -->
+        <item name="elevationOverlayEnabled">false</item>
+
+    </style>
+
+
+</resources>
